@@ -1,25 +1,21 @@
-import logo from './logo.svg';
+import { useLayoutEffect, useRef } from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import OurStory from './components/OurStory';
+import SignatureCoffee from './components/SignatureCoffee';
+import BeanToCup from './components/BeanToCup';
+import ThePerfectPour from './components/ThePerfectPour';
+import VisitUs from './components/VisitUs';
+import Footer from './components/Footer';
+import { createHeroAnimations } from './animations/heroAnimations';
+import { createStoryAnimations } from './animations/storyAnimations';
 import './App.css';
-
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+export default function App() {
+  const root = useRef(null);
+  useLayoutEffect(() => {
+    const cleanupHero = createHeroAnimations(root.current);
+    const cleanupStory = createStoryAnimations(root.current);
+    return () => { cleanupStory(); cleanupHero(); };
+  }, []);
+  return <div ref={root} className="noir-page"><a className="skip-link" href="#main">Skip to content</a><Navbar /><main id="main"><Hero /><OurStory /><SignatureCoffee /><BeanToCup /><ThePerfectPour /><VisitUs /></main><Footer /></div>;
 }
-
-export default App;

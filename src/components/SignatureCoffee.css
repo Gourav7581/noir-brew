@@ -1,0 +1,63 @@
+.signature-coffee {
+  position: relative;
+  padding: clamp(90px, 12vw, 170px) 5.5% clamp(100px, 12vw, 180px);
+  background: radial-gradient(ellipse at 50% 65%, #7045230d, transparent 70%);
+}
+.signature-inner { max-width: 1700px; margin: auto; }
+.signature-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 65px; }
+.signature-eyebrow { margin: 0 0 30px; font-size: 9px; letter-spacing: 2.7px; color: #bcb1a4; }
+.signature-coffee h2 { margin: 0; font-weight: 400; font-size: clamp(48px, 5.9vw, 96px); line-height: 1.02; letter-spacing: -.06em; }
+.signature-line-mask { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.04em; }
+.signature-heading-line { display: block; }
+.signature-accent { color: #c69d7a; }
+.signature-description { margin: 0 0 7px; font-size: 13px; line-height: 1.9; color: #b1a69a; max-width: 300px; }
+.signature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.coffee-card-reveal { min-width: 0; perspective: 1100px; }
+.signature-card { --coffee-accent: #b88760; --cup-edge: #554031; position: relative; isolation: isolate; border: 1px solid #57443466; border-radius: 9px; background: #171310; padding: 25px 27px 23px; box-shadow: 0 8px 24px #00000012; transform-style: preserve-3d; }
+.signature-card--latte { --coffee-accent: #d2b491; --cup-edge: #897866; background: #1a1612; }
+.signature-card--mocha { --coffee-accent: #b68d79; --cup-edge: #55443d; background: #171211; }
+.card-glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .16; background: radial-gradient(ellipse at 50% 34%, var(--coffee-accent), transparent 64%); z-index: -1; }
+.card-edition { display: flex; justify-content: space-between; gap: 12px; color: #b3a293; font-size: 7px; letter-spacing: 1.1px; line-height: 1.8; }
+.card-edition span:last-child { color: var(--coffee-accent); white-space: nowrap; }
+.card-visual { height: clamp(210px, 20vw, 315px); display: grid; place-items: center; pointer-events: none; }
+.cup-composition { position: relative; width: 195px; height: 195px; transform: rotate(-24deg); }
+.coffee-saucer { position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, #171311 42%, #31271f 44%, #1c1713 59%, #493a2c 62%, #251d17 65%, #100e0c 68%); box-shadow: 8px 13px 14px #0005; }
+.coffee-cup { position: absolute; inset: 18%; border-radius: 50%; padding: 7px; background: linear-gradient(135deg, #b0a190, var(--cup-edge) 28%, #211914 64%, #6b5645); box-shadow: 4px 7px 10px #0008, inset 1px 1px 2px #d5c4a485; }
+.cup-handle { position: absolute; width: 42px; height: 31px; right: 3%; top: 42%; border: 7px solid var(--cup-edge); border-radius: 45% 55% 55% 45%; box-shadow: 3px 5px 6px #0006, inset 1px 1px 3px #000a; }
+.coffee-surface { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; background: radial-gradient(ellipse at 42% 38%, #3a1c0b 20%, #532a0e 54%, #a46b30 70%, #d5a66a 76%, #3a1b0b 80%); box-shadow: inset 2px 3px 6px #180b07bb; }
+.signature-card--espresso .cup-composition { transform: rotate(-24deg) scale(.84); }
+.signature-card--espresso .coffee-finish { position: absolute; inset: 7%; border: 1px solid #cda56970; border-left: 4px solid #d4a36290; border-bottom-color: transparent; border-radius: 50%; transform: rotate(18deg); }
+.signature-card--latte .coffee-surface { background: radial-gradient(ellipse at 42% 38%, #d4aa77, #a6703f 58%, #edcb97 73%, #63371b 80%); }
+.signature-card--latte .coffee-finish { position: absolute; width: 52%; height: 65%; left: 25%; top: 15%; border-radius: 50% 50% 45% 45%; transform: rotate(30deg); background: repeating-radial-gradient(ellipse at 50% 5%, #f4dfb9 0 3px, #bd8d59 4px 7px); clip-path: polygon(50% 100%, 14% 64%, 0 28%, 9% 8%, 30% 0, 50% 15%, 70% 0, 91% 8%, 100% 28%, 86% 64%); }
+.signature-card--mocha .coffee-surface { background: radial-gradient(circle at 40% 38%, #583226, #351b14 59%, #b38863 72%, #24130e 80%); }
+.signature-card--mocha .coffee-finish { position: absolute; inset: 15%; border-radius: 50%; background: repeating-conic-gradient(from 20deg, #b68a5e00 0deg 40deg, #b68a5e65 42deg 44deg, #b68a5e00 46deg 90deg); mask-image: radial-gradient(circle, transparent 5%, #000 45%, transparent 72%); }
+.signature-card h3 { margin: 0; font-size: clamp(23px, 2.1vw, 32px); letter-spacing: -.04em; font-weight: 400; }
+.card-description { margin: 13px 0 25px; min-height: 3.6em; color: #b6a99c; font-size: 12px; line-height: 1.8; }
+.card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-top: 17px; border-top: 1px solid #8a6c5033; }
+.coffee-price { font-size: 18px; font-weight: 400; letter-spacing: -.03em; color: var(--coffee-accent); }
+.coffee-discover { position: relative; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; border: 0; background: transparent; padding: 8px 0; font-size: 8px; letter-spacing: 1.6px; color: #c6b6a6; cursor: pointer; transition: color .3s; }
+.coffee-discover span { font-size: 18px; transition: transform .35s; }
+.coffee-discover::after { content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 1px; background: var(--coffee-accent); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
+.coffee-discover:hover, .coffee-discover:focus-visible { color: #f0e7db; }
+.coffee-discover:hover span, .coffee-discover:focus-visible span { transform: translateX(3px); }
+.coffee-discover:hover::after, .coffee-discover:focus-visible::after { transform: scaleX(1); }
+.coffee-note p { color: #c2b3a4; font-size: 12px; line-height: 1.9; margin: 20px 0 0; }
+@media (max-width: 1100px) {
+  .signature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .signature-header { align-items: flex-start; flex-direction: column; gap: 25px; }
+  .signature-coffee h2 { font-size: clamp(48px, 7vw, 78px); }
+  .card-visual { height: 250px; }
+}
+@media (max-width: 640px) {
+  .signature-coffee { padding: 85px 7% 100px; }
+  .signature-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .signature-header { margin-bottom: 42px; }
+  .signature-eyebrow { margin-bottom: 24px; font-size: 8px; }
+  .signature-coffee h2 { font-size: clamp(32px, 10.1vw, 62px); }
+  .signature-description { font-size: 12px; }
+  .signature-desktop-break { display: none; }
+  .signature-card { padding: 23px; }
+  .card-visual { height: 235px; }
+  .card-description { min-height: 0; }
+  .card-edition { font-size: 6px; letter-spacing: .7px; }
+}

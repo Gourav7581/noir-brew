@@ -1,0 +1,565 @@
+/* =========================================================
+   THE PERFECT POUR
+   Full-screen cinematic video section
+   ========================================================= */
+
+.perfect-pour {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   FULL-SCREEN VIDEO LAYER
+   ========================================================= */
+
+.pour-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  perspective: none;
+}
+
+.pour-glow {
+  position: absolute;
+  inset: -10%;
+  z-index: 1;
+  background:
+    radial-gradient(
+      ellipse at 72% 48%,
+      rgba(154, 91, 39, 0.18),
+      transparent 52%
+    );
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   VIDEO FRAME
+   ========================================================= */
+
+.pour-parallax,
+.pour-follow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.pour-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #100d0a;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  isolation: isolate;
+}
+
+.pour-film-scale {
+  width: 100%;
+  height: 100%;
+}
+
+.pour-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% center;
+
+  /*
+   * Brighter cinematic video.
+   * The previous 0.78 brightness made the video too dark.
+   */
+  filter:
+    brightness(1.35)
+    contrast(1.06)
+    saturate(1.05);
+}
+
+
+/* =========================================================
+   LEFT-TO-RIGHT CINEMATIC OVERLAY
+   Keeps text readable while preserving the coffee video.
+   ========================================================= */
+
+.pour-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 7, 5, 0.78) 0%,
+      rgba(8, 7, 5, 0.58) 28%,
+      rgba(8, 7, 5, 0.25) 52%,
+      rgba(8, 7, 5, 0.05) 78%,
+      rgba(8, 7, 5, 0.12) 100%
+    );
+}
+
+
+/* =========================================================
+   TOP / BOTTOM VIGNETTE
+   ========================================================= */
+
+.pour-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 4, 3, 0.25) 0%,
+      transparent 22%,
+      transparent 76%,
+      rgba(5, 4, 3, 0.38) 100%
+    );
+}
+
+
+/* =========================================================
+   CONTENT LAYER
+   ========================================================= */
+
+.pour-layout {
+  position: relative;
+  z-index: 5;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  align-items: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  max-width: 1700px;
+  margin: 0 auto;
+
+  padding:
+    clamp(100px, 10vw, 145px)
+    5.5%;
+}
+
+
+/* =========================================================
+   TEXT CONTENT
+   ========================================================= */
+
+.pour-copy {
+  position: relative;
+  z-index: 6;
+
+  min-width: 0;
+  max-width: 650px;
+}
+
+.pour-eyebrow {
+  margin: 0 0 30px;
+
+  color: #c6a487;
+
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 2.7px;
+}
+
+
+/* =========================================================
+   MAIN HEADING
+   ========================================================= */
+
+.perfect-pour h2 {
+  margin: 0;
+
+  max-width: 650px;
+
+  font-weight: 400;
+  font-size: clamp(50px, 6vw, 94px);
+  line-height: 0.97;
+  letter-spacing: -0.06em;
+}
+
+.pour-line-mask {
+  display: block;
+  overflow: hidden;
+
+  padding-bottom: 0.09em;
+  margin-bottom: -0.025em;
+}
+
+.pour-heading-line {
+  display: block;
+}
+
+.pour-accent {
+  color: #c69d7a;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+.pour-description {
+  margin: 30px 0 28px;
+
+  max-width: 430px;
+
+  color: #c0b4a6;
+
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.pour-actions {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 15px 25px;
+}
+
+
+/* Main CTA */
+
+.pour-cta {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 28px;
+
+  min-height: 48px;
+
+  padding: 7px 0;
+
+  border: 0;
+  border-bottom: 1px solid #9b704c;
+
+  background: transparent;
+
+  color: #e7d9ca;
+
+  font-size: 9px;
+  letter-spacing: 1.7px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.pour-cta span {
+  font-size: 21px;
+
+  transition:
+    transform 0.35s ease;
+}
+
+.pour-cta:hover {
+  color: #fff5e9;
+  border-color: #d0a37d;
+}
+
+.pour-cta:hover span {
+  transform: translate(3px, -3px);
+}
+
+.pour-cta:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+
+/* Pause / Resume */
+
+.pour-motion-toggle {
+  min-height: 44px;
+
+  border: 0;
+
+  padding: 8px 0;
+
+  background: transparent;
+
+  color: #b19d89;
+
+  font-size: 7px;
+  letter-spacing: 1.4px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease;
+}
+
+.pour-motion-toggle:hover {
+  color: #eee9e0;
+}
+
+
+/* =========================================================
+   SIGNATURE
+   ========================================================= */
+
+.pour-signature {
+  margin: 35px 0 0;
+
+  color: #ac937d;
+
+  font-size: 7px;
+  line-height: 1.8;
+  letter-spacing: 1.8px;
+}
+
+
+/* =========================================================
+   VIDEO UNAVAILABLE STATE
+   ========================================================= */
+
+.pour-unavailable {
+  position: absolute;
+  inset: 0;
+
+  z-index: 5;
+
+  display: grid;
+  align-content: center;
+
+  padding: 35px;
+  margin: 0;
+
+  color: #d0a37d;
+
+  font-size: 19px;
+  line-height: 1.7;
+
+  background: #17120e;
+}
+
+.pour-unavailable span {
+  color: #b1a69a;
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   SHORT DESKTOP SCREENS
+   ========================================================= */
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .pour-layout {
+    padding-block: 75px;
+  }
+
+  .perfect-pour h2 {
+    font-size: clamp(48px, 5.2vw, 76px);
+  }
+
+  .pour-eyebrow {
+    margin-bottom: 24px;
+  }
+
+  .pour-description {
+    margin-top: 24px;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .pour-layout {
+    padding-inline: 7%;
+  }
+
+  .perfect-pour h2 {
+    font-size: clamp(48px, 7vw, 78px);
+  }
+
+  .pour-description {
+    font-size: 12px;
+  }
+
+  .pour-frame video {
+    object-position: 58% center;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+  .perfect-pour {
+    min-height: 100svh;
+  }
+
+  .pour-layout {
+    min-height: 100svh;
+
+    padding:
+      120px
+      7%
+      90px;
+
+    align-items: center;
+  }
+
+  .pour-copy {
+    max-width: 100%;
+  }
+
+  .pour-eyebrow {
+    margin-bottom: 25px;
+
+    font-size: 8px;
+    letter-spacing: 2.2px;
+  }
+
+  .perfect-pour h2 {
+    max-width: 100%;
+
+    font-size: clamp(43px, 12vw, 76px);
+    line-height: 0.95;
+  }
+
+  .pour-description {
+    max-width: 390px;
+
+    margin-top: 25px;
+
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .pour-actions {
+    margin-top: 5px;
+  }
+
+  .pour-signature {
+    margin-top: 28px;
+
+    font-size: 6px;
+    letter-spacing: 1.4px;
+  }
+
+
+  /*
+   * Mobile video:
+   * Slightly darker than desktop so the text remains readable,
+   * but still noticeably brighter than the previous version.
+   */
+  .pour-frame video {
+    object-position: 62% center;
+
+    filter:
+      brightness(0.88)
+      contrast(1.06)
+      saturate(1.02);
+  }
+
+
+  /*
+   * Mobile overlay
+   */
+  .pour-frame::before {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(8, 7, 5, 0.58) 0%,
+        rgba(8, 7, 5, 0.40) 35%,
+        rgba(8, 7, 5, 0.52) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(8, 7, 5, 0.48),
+        transparent 80%
+      );
+  }
+
+
+  /*
+   * Mobile vignette
+   */
+  .pour-frame::after {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(5, 4, 3, 0.30),
+        transparent 25%,
+        transparent 65%,
+        rgba(5, 4, 3, 0.58)
+      );
+  }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 420px) {
+  .pour-layout {
+    padding-top: 105px;
+    padding-bottom: 75px;
+  }
+
+  .perfect-pour h2 {
+    font-size: clamp(40px, 12.5vw, 60px);
+  }
+
+  .pour-description {
+    font-size: 11px;
+  }
+
+  .pour-actions {
+    gap: 12px 20px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .pour-cta,
+  .pour-cta span,
+  .pour-motion-toggle {
+    transition: none;
+  }
+}
